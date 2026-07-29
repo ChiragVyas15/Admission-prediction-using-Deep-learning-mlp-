@@ -1,57 +1,225 @@
-# Admission-prediction-using-Deep-learning-mlp-
+# 🎓 Admission Prediction using Deep Learning (MLP)
 
-Project Summary
-The project consists of three main parts: the data, the machine learning model, and a web application for user interaction.
-The Data (Admission_Predict.csv): The project is built on a dataset that contains information about past graduate school applicants. The key features in this dataset include:
-GRE Score
-TOEFL Score
-University Rating
-SOP (Statement of Purpose strength)
-LOR (Letter of Recommendation strength)
-CGPA
+A Deep Learning-based web application that predicts a student's **Chance of Admission** using academic and profile-related features. The project utilizes a **Multi-Layer Perceptron (MLP)** built with TensorFlow and Keras to estimate admission probability, demonstrating the application of AI in educational analytics.
 
-Research experience (either 0 or 1)
+---
 
-The Model (grad_admission.ipynb): This Jupyter Notebook is where the predictive model is built and trained.
-It uses the TensorFlow and Keras libraries to create an Artificial Neural Network (ANN).
-The data is preprocessed by scaling the features to a range between 0 and 1, which helps the neural network learn more effectively.
-The ANN is trained on the dataset to understand the relationship between an applicant's scores and their "Chance of Admit."
-The Web Application (app.py): This script creates a user-friendly web interface using Streamlit.
-It provides input fields where a user can enter their own academic details (GRE score, TOEFL score, etc.).
-When the user clicks the "Predict" button, the application takes their input, scales it in the same way the training data was scaled, and feeds it to the trained neural network model.
-The model then predicts the "Chance of Admit," and the result is displayed to the user on the web page.
+## 📌 Features
 
-Project Flowchart
-This flowchart illustrates the project's workflow, from training the model to making a live prediction.
+* 🎓 Predicts the probability of student admission
+* 🧠 Deep Learning model using Multi-Layer Perceptron (MLP)
+* ⚡ Real-time predictions with Streamlit
+* 📊 User-friendly web interface
+* 📈 Data preprocessing and feature scaling
+* 💾 Pre-trained model for fast inference
 
-1. Model Training (grad_admission.ipynb)
-This is the development phase where the neural network learns to predict admission chances.
+---
 
-Flow:
+## 🛠️ Tech Stack
 
-Start 🎬
-Load Dataset: The Admission_Predict.csv file is loaded into a pandas DataFrame.
+* Python
+* TensorFlow
+* Keras
+* Streamlit
+* Scikit-learn
+* Pandas
+* NumPy
+* Matplotlib
+* Joblib / Pickle
 
-Preprocess Data:
+---
 
-The "Serial No." column is dropped as it is not needed.
-The data is split into features (X) and the target (y), which is the "Chance of Admit."
-The features (X) are scaled using a MinMaxScaler to normalize the data.
-Split Data: The dataset is divided into a training set and a testing set.
-Build Neural Network: A sequential Artificial Neural Network (ANN) is created using TensorFlow/Keras with multiple hidden layers.
-Train the Model: The ANN is trained on the training data.
-End of Training 🏆
+## 📂 Project Structure
 
-2. Prediction (app.py)
-This is the deployment phase where the trained model is used in a web application to predict a user's admission chance.
+```text
+Admission-prediction-using-Deep-learning-mlp/
+│
+├── app.py
+├── model.keras
+├── scaler.pkl
+├── requirements.txt
+├── notebook.ipynb
+├── README.md
+├── Admission_Predict.csv
+└── assets/
+```
 
-Flow:
+---
 
-Start App 🚀
+## 🚀 Installation
 
-User Enters Data: The user inputs their academic scores (GRE, TOEFL, CGPA, etc.) into the Streamlit web interface.
-Scale User Input: The user's input data is scaled using the same MinMaxScaler that was used on the training data. This ensures consistency.
-Make a Prediction: The scaled user input is fed into the trained neural network model.
-Display the Result: The model's prediction for the "Chance of Admit" is displayed to the user on the web page.
+### Clone the Repository
 
-End 🎉
+```bash
+git clone https://github.com/ChiragVyas15/Admission-prediction-using-Deep-learning-mlp-.git
+cd Admission-prediction-using-Deep-learning-mlp-
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the Application
+
+```bash
+streamlit run app.py
+```
+
+Open your browser and visit:
+
+```text
+http://localhost:8501
+```
+
+---
+
+## 📊 Deep Learning Workflow
+
+1. Data Collection
+2. Data Cleaning
+3. Exploratory Data Analysis (EDA)
+4. Feature Engineering
+5. Feature Scaling
+6. Train-Test Split
+7. Build Multi-Layer Perceptron (MLP)
+8. Model Training
+9. Model Evaluation
+10. Streamlit Deployment
+
+---
+
+## 🧠 Model Architecture
+
+* Input Layer
+* Multiple Dense Hidden Layers
+* ReLU Activation Function
+* Dropout Layers (to reduce overfitting)
+* Output Layer (Regression)
+* Mean Squared Error (MSE) Loss
+* Adam Optimizer
+
+---
+
+## 💡 Input Features
+
+The model predicts admission chances based on academic and profile details such as:
+
+* GRE Score
+* TOEFL Score
+* University Rating
+* Statement of Purpose (SOP)
+* Letter of Recommendation (LOR)
+* CGPA
+* Research Experience
+
+---
+
+## 🎯 How It Works
+
+1. Enter the student's academic details.
+2. The input data is preprocessed and scaled.
+3. The trained MLP model analyzes the features.
+4. The application predicts the **Chance of Admission** as a probability score.
+5. The prediction is displayed instantly.
+
+---
+
+## 📈 Model Evaluation
+
+The regression model is evaluated using:
+
+* Mean Absolute Error (MAE)
+* Mean Squared Error (MSE)
+* Root Mean Squared Error (RMSE)
+* R² Score
+
+---
+
+## 📦 Requirements
+
+Install all required libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+Common dependencies include:
+
+* tensorflow
+* keras
+* streamlit
+* pandas
+* numpy
+* scikit-learn
+* matplotlib
+* joblib
+
+---
+
+## 📸 Demo
+
+Add screenshots of your application here.
+
+```text
+images/home.png
+images/prediction.png
+```
+
+---
+
+## 🔮 Future Improvements
+
+* Hyperparameter tuning
+* Explainable AI (SHAP/LIME)
+* Advanced Deep Learning architectures
+* REST API using FastAPI
+* Docker support
+* Cloud deployment (AWS, Azure, GCP)
+* Student profile analytics dashboard
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork this repository
+2. Create a feature branch
+
+```bash
+git checkout -b feature-name
+```
+
+3. Commit your changes
+
+```bash
+git commit -m "Add new feature"
+```
+
+4. Push the branch
+
+```bash
+git push origin feature-name
+```
+
+5. Open a Pull Request
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License.
+
+---
+
+## 👨‍💻 Author
+
+**Chirag Vyas**
+
+* GitHub: https://github.com/ChiragVyas15
+
+---
+
+⭐ If you found this project useful, please give it a **Star** on GitHub and share your feedback!
